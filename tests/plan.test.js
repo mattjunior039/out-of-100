@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { splitHundred, buildRequest, readPlan, countCovered, leverSetsBySize, findFixes, LEFT_PAY } from "../src/plan.js";
 import { createPlanner } from "../src/gradbuddy.js";
 
-const student = { major: "Economics", state: "CA", income: 60000, familyPays: 0 };
+const student = { major: "Economics", state: "CA", income: 60000, familyPays: 0, leftPay: LEFT_PAY };
 
 test("split matches Cal State Long Beach and always adds to 100", () => {
   assert.deepEqual(splitHundred(0.392, 0.7033), { onTime: 39, late: 31, left: 30 });
@@ -23,6 +23,9 @@ test("each group asks for its own years and pay", () => {
   assert.equal(left.graduation_time, 2);
   assert.equal(left.starting_income, LEFT_PAY);
   assert.ok(!("starting_income" in buildRequest(student, 1, "onTime").person));
+  assert.equal(buildRequest({ ...student, leftPay: 28000 }, 1, "left").person.starting_income, 28000);
+  // Without this, GradBuddy would fill in a graduate's salary.
+  assert.equal(buildRequest({ ...student, leftPay: 0 }, 1, "left").person.starting_income, 0);
 });
 
 test("changes reach the request", () => {

@@ -8,7 +8,7 @@ export const WORK_PAY = 6000;
 export const GROUPS = {
   onTime: { years: 4 },
   late: { years: 5 },
-  left: { years: 2, pay: LEFT_PAY },
+  left: { years: 2 },
 };
 
 export const LEVERS = [
@@ -28,7 +28,6 @@ export function splitHundred(onTimeRate, sixYearRate) {
 }
 
 export function buildRequest(student, collegeId, group, levers = []) {
-  const { years, pay } = GROUPS[group];
   const person = {
     college: collegeId,
     major: student.major,
@@ -37,9 +36,9 @@ export function buildRequest(student, collegeId, group, levers = []) {
     family_income: student.income,
     parent_contribution: student.familyPays,
     student_employment_contribution: levers.includes("work") ? WORK_PAY : 0,
-    graduation_time: years,
+    graduation_time: GROUPS[group].years,
   };
-  if (pay) person.starting_income = pay;
+  if (group === "left") person.starting_income = student.leftPay;
   if (levers.includes("home")) person.housing = "off_campus_with_family";
   const body = { partner: "out-of-100", person };
   // By default GradBuddy sets aside money for rent after college. Living with family drops that,

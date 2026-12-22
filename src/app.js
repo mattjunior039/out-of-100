@@ -214,6 +214,7 @@ async function runPlan(event) {
     state: $("state").value,
     income: Number($("income").value),
     familyPays: Number($("family-pays").value),
+    leftPay: Number($("left-pay").value),
   };
   const id = ++runId;
   const picks = [...new Set([a.college, b.college].filter(Boolean))];
@@ -261,7 +262,8 @@ async function start() {
   $("state").value = EXAMPLE.student.state;
   $("income").value = EXAMPLE.student.income;
   $("family-pays").value = EXAMPLE.student.familyPays;
-  $("left-pay").textContent = `$${LEFT_PAY.toLocaleString("en-US")}`;
+  $("left-pay").value = EXAMPLE.student.leftPay;
+  $("left-pay-median").textContent = `$${LEFT_PAY.toLocaleString("en-US")}`;
   $("coverage").textContent = `Covers ${colleges.size.toLocaleString("en-US")} colleges.`;
 
   $("guess").addEventListener("input", showGuess);

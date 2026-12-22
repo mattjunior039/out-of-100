@@ -45,7 +45,7 @@ Plain HTML, CSS and JavaScript, with no packages.
 
 - **Graduation rates:** [College Scorecard](https://collegescorecard.ed.gov/data/), U.S. Department of Education, for full-time, first-time students.
 - **Costs, aid, pay and loan plans:** [GradBuddy Plan API](https://uat.gradbuddy.io/developers).
-- **Pay for students who leave:** $45,230, the 2022 median for full-time workers aged 25 to 34 with some college and no degree ([NCES table 502.30](https://nces.ed.gov/programs/digest/d23/tables/dt23_502.30.asp)).
+- **Pay for students who leave:** you can change it. It starts at $45,230, the 2022 median for full-time workers aged 25 to 34 with some college and no degree ([NCES table 502.30](https://nces.ed.gov/programs/digest/d23/tables/dt23_502.30.asp)).
 
 ## Limits
 

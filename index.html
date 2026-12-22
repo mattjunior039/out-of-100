@@ -43,9 +43,11 @@
       <div class="field wide"><label for="college-b">Compare with (optional)</label><input id="college-b" list="college-list" autocomplete="off" spellcheck="false"><p class="error" id="college-b-error" role="alert"></p></div>
       <div class="field wide"><label for="major">Major</label><select id="major" required></select></div>
       <div class="field"><label for="state">Home state</label><select id="state" required></select></div>
-      <div class="field"><label for="income">Family income a year</label><input id="income" type="number" min="0" max="10000000" step="1000" inputmode="numeric" required></div>
-      <div class="field"><label for="family-pays">Family can pay a year</label><input id="family-pays" type="number" min="0" max="1000000" step="500" inputmode="numeric" required></div>
+      <div class="field"><label for="income">Family income a year</label><input id="income" type="number" min="0" max="10000000" step="1" inputmode="numeric" required></div>
+      <div class="field"><label for="family-pays">Family can pay a year</label><input id="family-pays" type="number" min="0" max="1000000" step="1" inputmode="numeric" required></div>
+      <div class="field"><label for="left-pay">Yearly pay if you leave early</label><input id="left-pay" type="number" min="0" max="1000000" step="1" inputmode="numeric" required aria-describedby="left-pay-hint"></div>
       <button type="submit" id="run">Check the plan</button>
+      <p class="hint wide" id="left-pay-hint">Leave-early pay starts at the median for workers aged 25 to 34. Someone younger may earn less, so try a lower number.</p>
       <p class="hint wide">Your answers go to GradBuddy to estimate costs and aid. This site doesn't save them.</p>
     </form>
     <p id="status" role="status"></p>
@@ -60,7 +62,7 @@
       <dt>"Hadn't finished there after six years"</dt>
       <dd>This includes students who transferred, and some of them finished somewhere else.</dd>
       <dt>What each group's plan assumes</dt>
-      <dd>The five-or-six-year group is priced at five years, so six costs more. The last group is priced as leaving after two years and earning <span id="left-pay"></span> a year, the <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_502.30.asp">median in 2022</a> for full-time workers aged 25 to 34 with some college and no degree. A 20-year-old may earn less.</dd>
+      <dd>The five-or-six-year group is priced at five years, so six costs more. The last group is priced as leaving after two years and earning the yearly pay you enter. It starts at <span id="left-pay-median"></span>, the <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_502.30.asp">median in 2022</a> for full-time workers aged 25 to 34 with some college and no degree. A 20-year-old may earn less.</dd>
       <dt>What "can afford the payments" means</dt>
       <dd><a href="https://uat.gradbuddy.io/developers">GradBuddy</a> plans the loans. It checks whether payments fit in what's left after taxes, rent and basics near the college, up to 20% of pay. It assumes grants continue in a fifth year, but many end after four, so ask the college.</dd>
       <dt>Before you decide</dt>
