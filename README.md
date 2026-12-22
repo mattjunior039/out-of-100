@@ -2,6 +2,8 @@
 
 **Does your college loan plan still work if college takes longer than four years?**
 
+**Try it: https://mattjunior039.github.io/out-of-100/**
+
 Cosmo Hacks 2026, Middle/High School division, and the GradBuddy track. Made by Matthew Flowerhill.
 
 ## The problem

@@ -255,6 +255,8 @@ async function start() {
   $("college-list").replaceChildren(...[...colleges].map(([label, c]) => el("option", { value: label, label: c.alias || "" })));
   $("college-a").value = labelById.get(EXAMPLE.colleges[0]);
   $("college-b").value = labelById.get(EXAMPLE.colleges[1]);
+  // Ready before GradBuddy's list arrives, so the form works right away.
+  $("major").replaceChildren(el("option", { textContent: EXAMPLE.student.major }));
   $("state").replaceChildren(...STATES.map((s) => el("option", { textContent: s })));
   $("state").value = EXAMPLE.student.state;
   $("income").value = EXAMPLE.student.income;
