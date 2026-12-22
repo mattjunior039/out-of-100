@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of 100: does your college plan still work if college takes longer?</title>
+<meta name="description" content="See how a college loan plan holds up for 100 students, using real graduation rates.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%231e5a3c'/><path d='M12 4 20 12 12 20 4 12Z' fill='%23ffc83d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="cap-onTime" viewBox="0 0 24 24"><path class="board" d="M12 2 22 12 12 22 2 12Z"/><path class="tassel" d="M12 12 18.5 14.5V20"/><circle class="button" cx="12" cy="12" r="1.6"/></symbol>
+  <symbol id="cap-late" viewBox="0 0 24 24"><path class="board" d="M12 4.5 19.5 12 12 19.5 4.5 12Z"/><path class="tassel" d="M12 8.5V12H15"/></symbol>
+  <symbol id="cap-left" viewBox="0 0 24 24"><path class="chair" d="M6 6.5h12v11H6zM6 10h12"/></symbol>
+</svg>
+
+<header class="top"><p class="brand">Out of 100</p></header>
+
+<main>
+  <section class="guess" aria-labelledby="guess-title">
+    <div class="guess-words">
+      <h1 id="guess-title">Out of 100 students, how many finish college in four years?</h1>
+      <label for="college-a">College</label>
+      <input id="college-a" list="college-list" autocomplete="off" spellcheck="false">
+      <p class="error" id="college-a-error" role="alert"></p>
+      <label for="guess">Your guess: <output id="guess-value" for="guess">50</output> of 100</label>
+      <input id="guess" type="range" min="0" max="100" value="50">
+      <p class="hint" id="guess-hint">Slide, or drag across the caps.</p>
+      <button id="reveal" type="button">Show the real number</button>
+      <div id="reveal-text" aria-live="polite"></div>
+    </div>
+    <div class="lawn" id="guess-lawn" role="img" aria-label="100 graduation caps"></div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="plan-title">
+    <h2 id="plan-title">Does your loan plan work for all 100?</h2>
+    <p class="lede">Most plans assume you finish in four years. Fill this in, and we'll give all 100 students your major and family income to see who could pay their loans back.</p>
+    <form id="plan-form">
+      <div class="field wide"><label for="college-b">Compare with (optional)</label><input id="college-b" list="college-list" autocomplete="off" spellcheck="false"><p class="error" id="college-b-error" role="alert"></p></div>
+      <div class="field wide"><label for="major">Major</label><select id="major" required></select></div>
+      <div class="field"><label for="state">Home state</label><select id="state" required></select></div>
+      <div class="field"><label for="income">Family income a year</label><input id="income" type="number" min="0" max="10000000" step="1000" inputmode="numeric" required></div>
+      <div class="field"><label for="family-pays">Family can pay a year</label><input id="family-pays" type="number" min="0" max="1000000" step="500" inputmode="numeric" required></div>
+      <button type="submit" id="run">Check the plan</button>
+      <p class="hint wide">Your answers go to GradBuddy to estimate costs and aid. This site doesn't save them.</p>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="results"></div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">How this works</h2>
+    <dl>
+      <dt>Where the 100 students come from</dt>
+      <dd>The U.S. Department of Education's <a href="https://collegescorecard.ed.gov/data/">College Scorecard</a> reports how many full-time, first-time students finish within four and six years. These are rates for the whole college. They don't predict what you will do.</dd>
+      <dt>"Hadn't finished there after six years"</dt>
+      <dd>This includes students who transferred, and some of them finished somewhere else.</dd>
+      <dt>What each group's plan assumes</dt>
+      <dd>The five-or-six-year group is priced at five years, so six costs more. The last group is priced as leaving after two years and earning <span id="left-pay"></span> a year, the <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_502.30.asp">median in 2022</a> for full-time workers aged 25 to 34 with some college and no degree. A 20-year-old may earn less.</dd>
+      <dt>What "can afford the payments" means</dt>
+      <dd><a href="https://uat.gradbuddy.io/developers">GradBuddy</a> plans the loans. It checks whether payments fit in what's left after taxes, rent and basics near the college, up to 20% of pay. It assumes grants continue in a fifth year, but many end after four, so ask the college.</dd>
+      <dt>Before you decide</dt>
+      <dd>These are estimates to help you ask better questions. They aren't financial advice. Check the numbers with the college's financial aid office.</dd>
+    </dl>
+  </section>
+</main>
+<footer><p>Made by Matthew Flowerhill for Cosmo Hacks 2026. <span id="coverage"></span></p></footer>
+<datalist id="college-list"></datalist>
+<noscript>This page needs JavaScript to work.</noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
