@@ -14,7 +14,6 @@ export const GROUPS = {
 export const LEVERS = [
   { id: "home", label: "Live at home during college" },
   { id: "work", label: `Earn $${WORK_PAY.toLocaleString("en-US")} a year during college` },
-  { id: "after", label: "Live with family after college" },
 ];
 
 // Turns two graduation rates into whole students that always add up to 100.
@@ -40,17 +39,13 @@ export function buildRequest(student, collegeId, group, levers = []) {
   };
   if (group === "left") person.starting_income = student.leftPay;
   if (levers.includes("home")) person.housing = "off_campus_with_family";
-  const body = { partner: "out-of-100", person };
-  // By default GradBuddy sets aside money for rent after college. Living with family drops that,
-  // which leaves its standard limit of 20% of pay.
-  if (levers.includes("after")) body.limit_payments_practical = false;
-  return body;
+  return { partner: "out-of-100", person };
 }
 
-const dollars = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
+export const dollars = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 export function readPlan(answer) {
-  const { outcome, explanation, result, link } = answer;
+  const { outcome, explanation, result, link, person, payment_limit: limit } = answer;
   const works = outcome.kind === "plan";
   const borrowed = (works ? result?.total_borrowed : outcome.borrowed_if_funded?.borrowed) ?? 0;
   const gap = explanation.gap;
@@ -60,7 +55,10 @@ export function readPlan(answer) {
       ? `Borrow ${dollars(borrowed)}. Payments need ${dollars(gap.need)} a month, but the budget has room for ${dollars(gap.budget)}.`
       : explanation.lead ?? explanation.title;
   }
-  return { works, borrowed, text, link: link?.url ?? null };
+  // Taxes and basics near the college use up all the pay. The share is null when GradBuddy didn't check.
+  const share = limit?.practical_share ?? null;
+  const lowPay = !works && share !== null && share <= 0 ? { pay: person.starting_income, metro: limit.living_metro } : null;
+  return { works, borrowed, text, link: link?.url ?? null, lowPay };
 }
 
 export function countCovered(split, plans) {

@@ -30,16 +30,29 @@ test("each group asks for its own years and pay", () => {
 
 test("changes reach the request", () => {
   const none = buildRequest(student, 1, "onTime");
-  assert.ok(!("housing" in none.person) && !("limit_payments_practical" in none));
-  const all = buildRequest(student, 1, "onTime", ["home", "work", "after"]);
+  assert.ok(!("housing" in none.person));
+  const all = buildRequest(student, 1, "onTime", ["home", "work"]);
   assert.equal(all.person.housing, "off_campus_with_family");
   assert.equal(all.person.student_employment_contribution, 6000);
-  assert.equal(all.limit_payments_practical, false);
+  // GradBuddy advises against turning off its living-cost check.
+  assert.ok(!("limit_payments_practical" in all));
+});
+
+test("flags pay that living costs use up, only when the plan fails", () => {
+  const answer = (kind, share) => ({
+    outcome: { kind }, explanation: { title: "t" }, person: { starting_income: 50201 },
+    payment_limit: { practical_share: share, living_metro: "Los Angeles" },
+  });
+  assert.deepEqual(readPlan(answer("no-plan", -0.103)).lowPay, { pay: 50201, metro: "Los Angeles" });
+  assert.deepEqual(readPlan(answer("no-plan", 0)).lowPay, { pay: 50201, metro: "Los Angeles" });
+  assert.equal(readPlan(answer("no-plan", 0.12)).lowPay, null);
+  assert.equal(readPlan(answer("no-plan", null)).lowPay, null);
+  assert.equal(readPlan(answer("plan", -0.103)).lowPay, null);
 });
 
 test("reads a plan, a no-plan and no loans needed", () => {
   const plan = readPlan({ outcome: { kind: "plan" }, result: { total_borrowed: 42460.98 }, explanation: { title: "Borrow $42,461." }, link: { url: "u" } });
-  assert.deepEqual(plan, { works: true, borrowed: 42460.98, text: "Borrow $42,461.", link: "u" });
+  assert.deepEqual(plan, { works: true, borrowed: 42460.98, text: "Borrow $42,461.", link: "u", lowPay: null });
   const over = readPlan({ outcome: { kind: "no-plan", borrowed_if_funded: { borrowed: 70029 } }, result: {}, explanation: { title: "t", gap: { kind: "monthly", need: 980, budget: 21 } } });
   assert.equal(over.works, false);
   assert.match(over.text, /Borrow \$70,029\. Payments need \$980 a month.*\$21/);
@@ -58,9 +71,9 @@ test("fix search finds the smallest set, reports ties and stops early", async ()
   assert.deepEqual(leverSetsBySize(["a", "b", "c"]).map((s) => s.length), [1, 3, 3, 1]);
   const tried = [];
   const count = async (s) => { tried.push(s.join("+")); return s.includes("home") && s.length === 2 ? 100 : 0; };
-  const best = await findFixes(["home", "work", "after"], count);
-  assert.deepEqual(best, { covered: 100, sets: [["home", "work"], ["home", "after"]] });
-  assert.ok(!tried.includes("home+work+after"));
+  const best = await findFixes(["home", "work", "other"], count);
+  assert.deepEqual(best, { covered: 100, sets: [["home", "work"], ["home", "other"]] });
+  assert.ok(!tried.includes("home+work+other"));
   assert.deepEqual(await findFixes(["a"], async () => 40), { covered: 40, sets: [[]] });
 });
 

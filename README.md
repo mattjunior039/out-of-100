@@ -15,9 +15,10 @@ A college loan plan usually assumes you finish in four years. At California Stat
 1. You guess how many of 100 students finish in four years, then see the real number.
 2. You enter a major, home state and family income. Each group of students gets its own loan plan: finished in four years, took five or six, or left.
 3. The page counts how many of the 100 could afford their payments.
-4. It searches for the smallest set of changes that covers the most students: living at home, earning $6,000 a year, or living with family after college.
+4. It searches for the smallest set of changes that covers the most students: living at home and earning $6,000 a year during college.
+5. If local living costs would use up all of a student's pay, it says so. The GradBuddy team suggested this message.
 
-For the example student (Economics, California, $60,000 family income), Long Beach goes from 0 of 100 to 100 of 100 with two changes. UCLA goes from 93 to 100 with one. Results from December 21, 2026.
+For the example student (Economics, California, $60,000 family income), Long Beach goes from 0 of 100 to 100 of 100 with two changes. UCLA goes from 93 to 100 with one. Results from December 23, 2026.
 
 ## Run it
 

@@ -1,4 +1,4 @@
-import { GROUPS, LEFT_PAY, LEVERS, buildRequest, countCovered, findFixes, splitHundred } from "./plan.js";
+import { GROUPS, LEFT_PAY, LEVERS, buildRequest, countCovered, dollars, findFixes, splitHundred } from "./plan.js";
 import { createPlanner, majorsAt } from "./gradbuddy.js";
 import { EXAMPLE } from "./example.js";
 
@@ -9,7 +9,8 @@ const WHO = {
   late: (n) => `${n} took five or six years`,
   left: (n) => `${n} hadn't finished there after six years`,
 };
-const COUNT = ["no changes", "one change", "two changes", "three changes"];
+const PAID = { onTime: "after four years", late: "after five years", left: "after leaving early" };
+const COUNT = ["no changes", "one change", "two changes"];
 const listed = new Intl.ListFormat("en-US");
 
 function describeFix(ids) {
@@ -129,6 +130,18 @@ function groupRow(group, n, plan) {
   return el("li", {}, el("span", { className: "key" }, cap(group)), el("div", {}, el("strong", { textContent: WHO[group](n) }), line));
 }
 
+// GradBuddy asked for a clear message when local pay is below a living wage.
+function lowPayNotice(plans) {
+  const low = Object.keys(GROUPS).filter((g) => plans[g].lowPay);
+  if (!low.length) return null;
+  const pays = low.map((g) => `${dollars(plans[g].lowPay.pay)} ${PAID[g]}`);
+  return el("div", { className: "notice" },
+    el("h4", { textContent: "This pay may not cover living costs here" }),
+    el("p", { textContent: `GradBuddy estimates that taxes, rent and basics around ${plans[low[0]].lowPay.metro} can use up all of a starting salary of ${new Intl.ListFormat("en-US", { type: "disjunction" }).format(pays)}. That leaves almost nothing for loan payments, even on a small loan.` }),
+    el("p", { textContent: "It assumes you live on your own near the college afterward. Your costs could be lower somewhere else or with family, but this page can't check that." }),
+  );
+}
+
 function collegeCard(student, college) {
   const split = splitHundred(college.onTime, college.sixYears);
   const lawn = el("div", { className: "lawn", role: "img", ariaLabel: describe(split) });
@@ -136,10 +149,11 @@ function collegeCard(student, college) {
   const verdict = el("p", { className: "verdict", textContent: "Working it out…" });
   const key = el("p", { className: "hint", textContent: "Faded seats can't afford the payments.", hidden: true });
   const rows = el("ul", { className: "groups" });
+  const notice = el("div");
   const rowsTitle = el("p", { className: "rows-title", textContent: "Each group's plan, before any changes", hidden: true });
   const fixes = el("div", { className: "fixes", hidden: true });
   fixes.setAttribute("aria-live", "polite");
-  const card = el("article", { className: "college" }, el("h3", { textContent: college.name }), verdict, lawn, key, fixes, rowsTitle, rows);
+  const card = el("article", { className: "college" }, el("h3", { textContent: college.name }), verdict, lawn, key, notice, fixes, rowsTitle, rows);
 
   function light(plans) {
     for (const g of Object.keys(GROUPS)) for (const seat of lawn.querySelectorAll(`.${g}`)) seat.classList.toggle("unaffordable", !plans[g].works);
@@ -152,6 +166,7 @@ function collegeCard(student, college) {
     light(plans);
     key.hidden = covered === 100;
     rowsTitle.hidden = false;
+    notice.replaceChildren(lowPayNotice(plans) ?? "");
     rows.replaceChildren(...Object.keys(GROUPS).filter((g) => split[g]).map((g) => groupRow(g, split[g], plans[g])));
     if (college.home) rows.append(el("li", {}, el("span"), el("p", { className: "hint", textContent: "Most students here live with family, so the plan assumes you do too." })));
     if (covered < 100) offerFixes(covered);
@@ -161,7 +176,7 @@ function collegeCard(student, college) {
   function offerFixes(covered) {
     const button = el("button", { type: "button", textContent: "Find the smallest fix" });
     fixes.hidden = false;
-    fixes.replaceChildren(el("p", { textContent: "Try living at home, working part-time, and living with family after college, alone and together." }), el("p", {}, button));
+    fixes.replaceChildren(el("p", { textContent: "Try living at home and working part-time during college, alone and together." }), el("p", {}, button));
     button.addEventListener("click", async () => {
       button.disabled = true;
       button.textContent = "Trying combinations…";
@@ -263,7 +278,7 @@ async function start() {
   $("income").value = EXAMPLE.student.income;
   $("family-pays").value = EXAMPLE.student.familyPays;
   $("left-pay").value = EXAMPLE.student.leftPay;
-  $("left-pay-median").textContent = `$${LEFT_PAY.toLocaleString("en-US")}`;
+  $("left-pay-median").textContent = dollars(LEFT_PAY);
   $("coverage").textContent = `Covers ${colleges.size.toLocaleString("en-US")} colleges.`;
 
   $("guess").addEventListener("input", showGuess);
