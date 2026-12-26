@@ -40,7 +40,7 @@ Plain HTML, CSS and JavaScript, with no packages.
 | `tools/build-data.py` | Builds `data/colleges.json` |
 | `tools/build-sample.mjs` | Saves the example student's plans as a backup if GradBuddy is down. The page says when it uses them. |
 
-**The fix search** tries single changes first, then pairs, then all three. It stops as soon as one size covers all 100, because a bigger set can't be a smaller answer.
+**The fix search** tries single changes first, then both together. It stops as soon as one size covers all 100, because a bigger set can't be a smaller answer.
 
 ## Data
 
