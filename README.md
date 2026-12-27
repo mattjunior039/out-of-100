@@ -56,7 +56,3 @@ Plain HTML, CSS and JavaScript, with no packages.
 - GradBuddy's estimate continues grants into a fifth year. Many grants end after four, so a fifth year may cost more.
 - Colleges that mostly award bachelor's degrees are covered. `data/colleges.json` is still being filled in: run `python3 tools/build-data.py` to add the rest.
 - These are estimates, not financial advice.
-
-## How AI was used
-
-Claude Code (Anthropic) helped research the idea, wrote most of the code and tests, and drafted this README. Matthew chose the project and approved the design. The page itself doesn't use AI.
