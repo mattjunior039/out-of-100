@@ -54,5 +54,5 @@ Plain HTML, CSS and JavaScript, with no packages.
 - "Hadn't finished there after six years" includes students who transferred and may have finished elsewhere.
 - The five-or-six-year group is priced at five years. The last group is priced as leaving after two.
 - GradBuddy's estimate continues grants into a fifth year. Many grants end after four, so a fifth year may cost more.
-- Colleges that mostly award bachelor's degrees are covered. `data/colleges.json` is still being filled in: run `python3 tools/build-data.py` to add the rest.
+- Colleges that mostly award bachelor's degrees are covered.
 - These are estimates, not financial advice.
